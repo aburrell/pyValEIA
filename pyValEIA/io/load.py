@@ -431,9 +431,13 @@ def load_daily_stats(stime, model, obs, file_dir, **kwargs):
     Raises
     ------
     ValueError
-        If expected file does not exist
+        If the expected file or directory do not exist
 
     """
+    # Test the existence of the date directory
+    if not os.path.isdir(date_dir):
+        raise ValueError('Could not find directory: {:}'.format(date_dir))
+
     # Build the year and date strings
     date_dir, fname = build_daily_stats_filename(stime, model, obs, file_dir,
                                                  **kwargs)
