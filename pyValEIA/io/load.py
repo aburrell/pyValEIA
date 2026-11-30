@@ -431,19 +431,27 @@ def load_daily_stats(stime, model, obs, file_dir, **kwargs):
     Raises
     ------
     ValueError
-        If expected file does not exist
+        If the expected file or directory do not exist
 
     """
+    # Test the existence of the file directory
+    if not os.path.isdir(file_dir):
+        raise ValueError('Could not find directory: {:}'.format(file_dir))
+
     # Build the year and date strings
     date_dir, fname = build_daily_stats_filename(stime, model, obs, file_dir,
                                                  **kwargs)
+
+    # Test the existence of the date directory
+    if not os.path.isdir(date_dir):
+        raise ValueError('Could not find directory: {:}'.format(date_dir))
 
     # Combine the directory and filename
     fname = os.path.join(date_dir, fname)
 
     # Test that the file exists
     if not os.path.isfile(fname):
-        raise ValueError('Could not file file: {:s}'.format(fname))
+        raise ValueError('Could not find file: {:s}'.format(fname))
 
     # Open the file
     dat = np.genfromtxt(fname, delimiter=None, dtype=None, skip_header=0,
@@ -558,9 +566,8 @@ def multiday_states_report(date_range, daily_dir, model_name, obs_name,
     # Cycle through each day
     for sday in date_range.to_pydatetime():
         # Load the desired file
-        daily_stats = load_daily_stats(sday, model_name.upper(),
-                                       obs_name.upper(), daily_dir,
-                                       **load_kwargs)
+        daily_stats = load_daily_stats(sday, model_name, obs_name.upper(),
+                                       daily_dir, **load_kwargs)
 
         # Clean and save the model data
         if model_str in daily_stats.keys():

@@ -9,6 +9,8 @@
 import os
 from pathlib import Path
 
+import pyValEIA
+
 
 def build_daily_stats_filename(stime, model, obs, file_dir, **kwargs):
     """Build the filename and directory for daily EIA stat files.
@@ -103,6 +105,7 @@ def write_daily_stats(stat_data, stime, model, obs, file_dir, **kwargs):
         fout.write(header_line)
 
     # Append the DataFrame data without the header and index
+    pyValEIA.logger.info('Writing multi-day stats file: {:}'.format(save_file))
     stat_data.to_csv(save_file, sep='\t', index=False,
                      na_rep='NaN', header=False, mode='a', encoding='ascii')
     return
