@@ -566,9 +566,8 @@ def multiday_states_report(date_range, daily_dir, model_name, obs_name,
     # Cycle through each day
     for sday in date_range.to_pydatetime():
         # Load the desired file
-        daily_stats = load_daily_stats(sday, model_name.upper(),
-                                       obs_name.upper(), daily_dir,
-                                       **load_kwargs)
+        daily_stats = load_daily_stats(sday, model_name, obs_name.upper(),
+                                       daily_dir, **load_kwargs)
 
         # Clean and save the model data
         if model_str in daily_stats.keys():
