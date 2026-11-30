@@ -50,12 +50,20 @@ class TestLoadErrors(unittest.TestCase):
             load.load_nimo(self.start_time, self.file_dir)
         return
 
-    def test_load_daily_stats_nodata_error(self):
+    def test_load_daily_stats_nodate_error(self):
         """Test ValueError raised for missing daily stats files."""
 
-        with self.assertRaisesRegex(ValueError, "Could not find file"):
+        with self.assertRaisesRegex(ValueError, "Could not find directory"):
             load.load_daily_stats(self.start_time, "Model", "Obs",
                                   self.file_dir)
+        return
+
+    def test_load_daily_stats_nodir_error(self):
+        """Test ValueError raised for missing daily stats files."""
+
+        with self.assertRaisesRegex(ValueError, "Could not find directory"):
+            load.load_daily_stats(self.start_time, "Model", "Obs",
+                                  "/not/a/dir")
         return
 
     def test_multiday_states_report_alt_error(self):
