@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # Full license can be found in License.md
 # -----------------------------------------------------------------------------
-"""Tests for functions in `utils.coords`."""
+"""Tests for functions in `utils.math`."""
 
 import numpy as np
 import unittest
